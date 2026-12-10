@@ -24,6 +24,30 @@
           "value": "每个固定编号的极限都把一个缩放准能级定位到预测的等差数列。首项就可以检验该数列所用的精确表面指数。"
         }
       },
+      "review": {
+        "boundary_cases": "Three shifted recurrence initial values account for all accessed nonpositive source indices. The missing-mode energy is zero. Early finite sequence terms are harmless for an atTop limit.",
+        "correspondence": {
+          "conclusion": "The proposed real limit of M times the i-th quasienergy equals π times 2√3 times (7/6+i−1), with M=3m and m tending to infinity.",
+          "correspondence": "Each frozen logical obligation is anchored in the manuscript and exact Lean text. The decoded bilingual request agrees with the frozen manuscript and all 37 delimited formulas match the supplied KaTeX 0.19.1 render records.",
+          "definitions": "Page 4 Eqs. (26)–(27) give the source polynomial recursion, with Sections II and IV defining the quasienergies. The frozen target represents the N=3 unit-coupling recurrence via an index shift of two and sorts positive real roots decreasingly.",
+          "hypotheses": "The frozen scope fixes open boundaries, homogeneous unit couplings, N=3, M divisible by three, and every fixed positive integral mode index. These choices agree with the specified specialization of the paper.",
+          "reviewer": "site-review-A7izXVy0d7ylHKNbadMfRZ4Aaa-j4n9d52U1cy0B7r4",
+          "scope": "The registered proposition is the universal fixed-mode formula for N=3 and M mod 3=0. The known disproof settles that proposition. The archive identifies the actual lowest-mode limit, other parameter cases and large-index spacing as further questions.",
+          "source_statement": "Section IV page 5 Eq. (38) and page 6 Eqs. (39), (41) of arXiv:2402.09936v3 specify the leading prediction for fixed i, its amplitude, and the residue-class surface exponent."
+        },
+        "dependencies": "The target uses Mathlib imports only. The frozen proof candidate imports Target and the pinned TrureTuring module at b253d330cf4d798996da941c53ba792e34f46e40, whose exact claim corresponds definition by definition.",
+        "domains": "The polynomial variable, roots, quasienergies and limit value are real. M and m are natural numbers, and i is natural with the explicit guard 1≤i. The finite list indexing uses i−1.",
+        "evidence": {
+          "audit_sha256": "27705834227781c3030bdb6f67c08607d49bd766a12b77b9aaf8815dd2116e25",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61d3bddb660fbff75e14b365bee4bb0e61ae31b2bc49cc58618a5a39811e3ef0"
+        },
+        "nonvacuity": "The target has an unbounded natural size parameter and includes first mode i=1. The limit assertion is unconditional apart from positivity of the fixed mode index and gives a strictly positive value.",
+        "preparer": "site-publication-7e7d33c7687672e9e527d797ad87bab50eb9f3fb",
+        "reviewer": "site-review-A7izXVy0d7ylHKNbadMfRZ4Aaa-j4n9d52U1cy0B7r4",
+        "source_sha256": "e9e592d59a64c7d33d41126eae2e5673e515fe2e5492606266ed4bc1c75c553c",
+        "target_digest": "998fcca4ae8912bda27bf4543598b64db9deb503544479dc6ac34847dea1f0cb"
+      },
       "source": {
         "authors": [
           "Francisco C. Alcaraz",
@@ -35,7 +59,7 @@
         "revision": "7e7d33c7687672e9e527d797ad87bab50eb9f3fb",
         "sha256": "e9e592d59a64c7d33d41126eae2e5673e515fe2e5492606266ed4bc1c75c553c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "998fcca4ae8912bda27bf4543598b64db9deb503544479dc6ac34847dea1f0cb"
     }
   }

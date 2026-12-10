@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three initial indices of poly represent P_(−2), P_(−1), P_0. The recurrence for M=1 accesses P_(−2) and P_0, so all required nonpositive values are represented.",
+      "clause": "recurrence",
+      "conclusion": "P M is poly (M+2), so the subsequent quasienergy definition uses the polynomial indexed by M in the manuscript.",
+      "definitions": "In the specialization N=3 with every coupling equal to one, the recurrence is P_M=P_(M−1)−z P_(M−3). Set poly n=P_(n−2); the three initial cases and multiplication by Polynomial.X exactly implement the source recurrence.",
+      "dependencies": "Real polynomials and their operations are provided by the imported Mathlib modules. Multiplication by X represents multiplication by the polynomial variable z.",
+      "hypotheses": "Equations (6)–(7) and (26)–(27) supply the open-chain polynomial. Section IV fixes homogeneous couplings and Eq. (30) permits unit normalization. The specialized recurrence incorporates these choices.",
+      "nonvacuity": "The recurrence defines a polynomial for every natural M and has initial value one. It requires no feasibility premise that could make the limit claim vacuous.",
+      "quantifiers": "The paper specifies the recurrence for each positive integer polynomial index M and sets every nonpositive index to the constant polynomial one. Lean defines its shifted sequence on all natural indices.",
+      "scope_and_credit": "Alcaraz and Ramos give the recurrence in the 2024 paper, arXiv:2402.09936v3, Section II Eqs. (6)–(7) and Section III Eqs. (26)–(27). The frozen target fixes their homogeneous N=3 specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction i−1 is the required zero-based index for each i≥1. At a missing index getD returns zero; the real-power convention at zero with exponent −1/3 yields zero. Early absent indices therefore have a fixed finite-size value.",
+      "clause": "quasienergy",
+      "conclusion": "The frozen quasienergy agrees with the source on attained mode indices and extends the energy to zero at an absent mode index through getD and the real-power expression.",
+      "definitions": "Polynomial.roots is the root multiset. Filtering for strict positivity and sorting by ≥ retains positive roots with their multiplicities, in decreasing order. Applying the real power −1/3 gives the inverse cube root and therefore orders the corresponding energies increasingly.",
+      "dependencies": "Mathlib polynomial root multisets, filtering and sorting, natural indexing with getD, and Real.rpow supply the full definition without any external conjecture as a premise.",
+      "hypotheses": "The energy definition uses the unit-coupling three-spin recurrence of the preceding clause. Positive roots are the branch used for the real quasienergy described in Section IV, and the paper orders the quasienergies increasingly.",
+      "nonvacuity": "The formula proposes a strictly positive limit for each i≥1. Under that convergence the selected energy is eventually positive and the root index must be attained, as the archived binding convention and fixed result lines 434–439 explain.",
+      "quantifiers": "For each natural M and positive integer mode i, the definition selects index i−1 of the sorted positive real roots. The target restricts the natural index i to at least one.",
+      "scope_and_credit": "The quasienergy-root relation and ascending energy order are in Section IV, page 5. The absent-index convention belongs to the frozen formalization and is documented in the TrureTuring archive, line 34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at m=0 and the target uses an atTop limit, so initial finitely many terms do not affect the proposed limit. The first mode i=1 is included, as required for testing the conjecture.",
+      "clause": "fixed-mode-limit",
+      "conclusion": "Equation (38) predicts the leading term ε_i=πA^(N)(x_s^(N)+i−1)/M. Multiplying by M and using Eqs. (39) and (41) gives exactly Tendsto to π(2√3)(7/6+i−1). The positive conjecture is the registered proposition.",
+      "definitions": "M=3m parametrizes the residue class M≡0 modulo 3. The sequence multiplies the real cast of 3m by the selected quasienergy at M=3m. The codomain limit uses the real cast of i.",
+      "dependencies": "Mathlib Filter.Tendsto, atTop, nhds, Real.pi and Real.sqrt express the complete analytic claim using the frozen polynomial and quasienergy definitions. No auxiliary theorem is required in Target.lean.",
+      "hypotheses": "The fixed choices are the homogeneous open three-spin chain, unit coupling and the zero residue class modulo three. No extra hypothesis about the existence of a limiting energy or a conformal field theory is imposed.",
+      "nonvacuity": "The admissible sequence M=3m is unbounded and includes arbitrarily large open chains. The guard includes i=1 and every greater natural index. The target asserts convergence to an explicit positive real number.",
+      "quantifiers": "The proposition is universally quantified over natural i satisfying 1≤i. For each such fixed mode, m independently tends to infinity along natural numbers. Positive integers and the guarded natural index have the same domain.",
+      "scope_and_credit": "Equation (38) is the leading fixed-index prediction of Alcaraz and Ramos, with conjectured amplitude in Eq. (39) and surface exponent in Eq. (41). TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40 refutes this whole fixed-parameter proposition via i=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural M domain represents the size index. The recurrence initializes at M=0 and the asymptotic claim concerns unbounded positive sizes. L=M+2 fixes the corresponding size in the XX description.",
+      "clause": "model-context",
+      "conclusion": "The mathematical assertion is expressed entirely using the common quasienergy sequence with polynomial index M. The physical size L is derived from M and the fixed N, so the scaling variable in Eq. (38) remains M.",
+      "definitions": "Section IV states that the Z(N) chain has M sites and the matching XX chain has L=M+N−1 sites. At N=3 this is L=M+2. Both chains use the same quasienergies determined by P M, as represented in the frozen definitions.",
+      "dependencies": "The source establishes the correspondence under open boundaries in Sections II–IV. The target works with the common polynomial and real roots, so no separate Hamiltonian or physical size variable is needed for this quasienergy claim.",
+      "hypotheses": "The context is open boundary conditions with isotropic couplings specialized to one. The shared quasienergies are established in the source and motivate the common polynomial definition.",
+      "nonvacuity": "There is a specified common recurrence for every M. The limit along the unbounded subsequence M=3m therefore has an actual mathematical sequence for every positive mode index.",
+      "quantifiers": "The source context identifies the two open-chain models at the chosen N=3. The physical size relation holds for each corresponding M and the limit holds i fixed while m varies over natural numbers.",
+      "scope_and_credit": "Section IV, page 5, Eqs. (31)–(32) and the surrounding paragraphs supply the model and size context. The frozen scope is the zero-residue three-spin fixed-mode prediction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61d3bddb660fbff75e14b365bee4bb0e61ae31b2bc49cc58618a5a39811e3ef0",
+  "repository": "lean4human/L4H-20261209-234451-9566-AlcarazRamosConformalTowerLowestMode",
+  "reviewer_operation": "site-review-A7izXVy0d7ylHKNbadMfRZ4Aaa-j4n9d52U1cy0B7r4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the paper at the provided version and compared Eqs. (26)–(27), (38), (39), (41) and the surrounding model and ordering paragraphs with the frozen README and Target.lean. The four clauses cover the complete specialized recurrence, initial conditions, real root ordering and multiplicities, the explicitly documented missing-mode convention, the physical index correspondence, the fixed positive mode quantifier, the zero residue class and the exact predicted limiting constant. The registered direction is the original positive conjecture. The separately pinned declaration refutes precisely this proposition.",
+  "source_digest": "e9e592d59a64c7d33d41126eae2e5673e515fe2e5492606266ed4bc1c75c553c",
+  "target_id": "proposition"
+}
